@@ -9,8 +9,6 @@ Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "Tests", "Tests\Tests.vcxpro
 EndProject
 Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "Tlönpad", "Tlönpad\Tlönpad.vcxproj", "{6AD0D8D0-C0EB-4305-BB34-248A2A96F467}"
 EndProject
-Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "Debug", "Debug\Debug.vcxproj", "{1BA6DF2D-EFC7-4F96-A90E-34228A0A98D5}"
-EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|x64 = Debug|x64
@@ -28,10 +26,6 @@ Global
 		{6AD0D8D0-C0EB-4305-BB34-248A2A96F467}.Debug|x64.Build.0 = Debug|x64
 		{6AD0D8D0-C0EB-4305-BB34-248A2A96F467}.Release|x64.ActiveCfg = Release|x64
 		{6AD0D8D0-C0EB-4305-BB34-248A2A96F467}.Release|x64.Build.0 = Release|x64
-		{1BA6DF2D-EFC7-4F96-A90E-34228A0A98D5}.Debug|x64.ActiveCfg = Debug|x64
-		{1BA6DF2D-EFC7-4F96-A90E-34228A0A98D5}.Debug|x64.Build.0 = Debug|x64
-		{1BA6DF2D-EFC7-4F96-A90E-34228A0A98D5}.Release|x64.ActiveCfg = Release|x64
-		{1BA6DF2D-EFC7-4F96-A90E-34228A0A98D5}.Release|x64.Build.0 = Release|x64
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
