@@ -1,5 +1,7 @@
 # The Tlön programming language.
 
+> **This project is closed and no longer maintained.** AI has made programming languages more or less interchangeable, so creating new ones is no longer worth the effort. The code stays here for reference under the existing [license](LICENSE). Thank you to everyone who took an interest in Tlön.
+
 Tlön is a programming language transpiled into Modern C++. These are the key goals:
 * Add features which C++ is missing.
 * Throw out all the legacy crap that's been dragged into C++ over the years.
