@@ -15,6 +15,9 @@
       <Filter>printers</Filter>
     </ClInclude>
     <ClInclude Include="parser.hpp" />
+    <ClInclude Include="code_builder.hpp">
+      <Filter>printers</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="compiler.cpp" />

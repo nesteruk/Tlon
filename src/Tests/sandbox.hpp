@@ -8,7 +8,7 @@ namespace ActiveMesa
     blue
   };
 
-  std::ostream& operator<<(std::ostream& os, const Color& obj)
+  inline std::ostream& operator<<(std::ostream& os, const Color& obj)
   {
     switch (obj)
     {
@@ -76,7 +76,6 @@ namespace Demo
     static tlön::reflection::type_info type_info;
   };
   /* ChangeMe */
-};
 } /* Demo */
 
 namespace Demo

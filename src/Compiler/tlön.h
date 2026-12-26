@@ -1,7 +1,10 @@
 #pragma once
 #include <vector>
 #include <string>
+#include <optional>
 #include <boost/functional/hash.hpp>
+#include <boost/concept_check.hpp>
+#include <boost/optional.hpp>
 
 namespace tlön
 {
@@ -30,6 +33,8 @@ namespace tlön
   template <typename Underlying>
   struct object
   {
+    virtual ~object() = default;
+
     //! String representation of this object.
     virtual std::wstring str() const
     {
@@ -51,5 +56,12 @@ namespace tlön
     }
 
     virtual const reflection::type_info& get_type_info() const = 0;
+  };
+
+  template <typename T>
+  struct sequence
+  {
+    virtual ~sequence() = default;
+    virtual std::optional<T> next() = 0;
   };
 }

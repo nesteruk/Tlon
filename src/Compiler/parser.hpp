@@ -124,7 +124,7 @@ namespace tlön
       enum_declaration_rule %=
         lit(L"enum") >> +(alnum) % '.'
         >> "{"
-        >> *(+(alnum) % ',')
+        >> *(identifier_rule % ',')
         >> "}";
 
       assignment_statement_rule %=

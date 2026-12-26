@@ -189,9 +189,16 @@ BOOL InitInstance(HINSTANCE hInstance, int nCmdShow)
   ShowWindow(hWnd, nCmdShow);
   UpdateWindow(hWnd);
 
-  SetWindowText(hInput, L"class Demo.ChangeMe(x₀,y:i16) {\r\n"
+  SetWindowText(hInput, 
+    L"enum Color\r\n"
+    L"{\r\n"
+    L"  red, green, blue\r\n"
+    L"}\r\n\r\n"
+
+    L"class Demo.ChangeMe(x₀,y:i16) {\r\n"
     L"  z_this_fails:i32;\r\n"
     L"}\r\n\r\n"
+    
     L"interface Demo.SomeInterface\r\n"
     L"{\r\n"
     L"  add := (a,b:i32, c:string) => i32;\r\n"

@@ -1,5 +1,7 @@
 #pragma once
 
+#define _HAS_AUTO_PTR_ETC 1
+
 #include <iostream>
 #include <string>
 #include <fstream>
@@ -17,4 +19,5 @@ using namespace std;
 #include <boost/shared_ptr.hpp>
 #include <boost/mpl/vector.hpp>
 #include <boost/mpl/for_each.hpp>
+#include <boost/algorithm/string.hpp>
 using namespace boost;

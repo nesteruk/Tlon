@@ -1,6 +1,7 @@
 #pragma once
 #include <sstream>
 #include "ast.hpp"
+#include "code_builder.hpp"
 #include <boost/format.hpp>
 
 namespace tlön
@@ -22,7 +23,7 @@ namespace tlön
         buffer.seekp(-total_count, ios_base::end);
       }
     protected:
-      wostringstream buffer;
+      code_builder buffer;
       wstring indent;
       const wchar_t* nl{ L"\r\n" };
 

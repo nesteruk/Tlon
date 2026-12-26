@@ -40,13 +40,13 @@ namespace tlön
     protected:
       wstring type_name(const wstring& tlon_type_name) override
       {
-        auto it = known_types.find(tlon_type_name);
+        const auto it = known_types.find(tlon_type_name);
         return it == known_types.end() ? tlon_type_name : known_types[tlon_type_name].language_specific_name;
       }
 
       wstring default_value_for(const wstring& tlon_type_name) override
       {
-        auto it = known_types.find(tlon_type_name);
+        const auto it = known_types.find(tlon_type_name);
         return it == known_types.end() ? wstring{} : known_types[tlon_type_name].default_value;
       }
 
@@ -70,9 +70,6 @@ namespace tlön
       {
         return identifier_helper::get(name);
       }
-
-
-      
 
       void visit(const block& obj) override
       {
@@ -118,7 +115,7 @@ namespace tlön
         visit(obj, {});
       }
 
-      void visit(const anonymous_function_signature& obj, optional<wstring> name)
+      void visit(const anonymous_function_signature& obj, boost::optional<wstring> name)
       {
         apply_visitor(renderer{ *this }, obj.return_type);
 
@@ -147,10 +144,10 @@ namespace tlön
       {
         for (const auto& raw_name : obj.names)
         {
-          auto name = identifier(raw_name);
+          const auto name = identifier(raw_name);
           // property backing field is protected
           // getters and setters are public
-          buffer << reduced_indent() << "protected:" << nl;
+          buffer << reduced_indent() <<= "protected:";
           buffer << indent;
           if (obj.is_constant)
             buffer << "const static "; // 
@@ -168,12 +165,12 @@ namespace tlön
             buffer << "}";
           }
 
-          buffer << ";" << nl;
-          buffer << reduced_indent() << "public:" << nl;
+          buffer <<= ";";
+          buffer << reduced_indent() <<= "public:";
 
           buffer << indent << "void set_" << name << "(const ";
           apply_visitor(renderer{ *this }, obj.type);
-          buffer << " " << name << ")" << nl;
+          buffer << " " << name <<= ")";
           {
             const auto& _ = scope();
             buffer << indent << "this->" << name << " = " << name << ";" << nl;
@@ -401,10 +398,11 @@ namespace tlön
           const auto& s = scope(false);
           buffer << indent << "switch (obj)" << nl;
           buffer << indent << "{" << nl;
-          for (const auto& member : obj.members)
+          for (auto member : obj.members)
           {
-            buffer << indent << "case " << enum_name << "::" << member << ": "
-              << "return os << \"" << member << "\";" << nl;
+            buffer << indent << "case " << enum_name << "::" << member << ": ";
+            replace_all(member, "_", " ");
+            buffer << "return os << \"" << member <<= "\";";
           }
           buffer << indent << "default: return os << \"Unknown case of "
             << enum_name << "\";" << nl;
@@ -426,6 +424,7 @@ namespace tlön
         buffer << nl;
         {
           const auto& s = scope(true);
+          
           buffer << reduced_indent() << "public:" << nl;
 
           auto param_count = obj.primary_constructor_parameters.size();
